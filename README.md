@@ -1,168 +1,169 @@
 # 🧠 NotebookLM Power Prompt
 
-**Gerador de prompts de alta performance para maximizar o aprendizado no NotebookLM**
+**High-performance prompt generator to maximize learning in NotebookLM**
 
 ---
 
-## 🎯 O que é isso?
+## 🎯 What is This?
 
-Este projeto responde uma pergunta prática: **"Como extrair o máximo de qualquer fonte no NotebookLM com um prompt estruturado e personalizado?"**
+This project answers a practical question: **"How do you extract the maximum value from any source in NotebookLM using a structured, personalized prompt?"**
 
-**Funcionalidades principais:**
+**Key features:**
 
-* ⚙️ **4 dimensões configuráveis** — Objetivo, Saída, Nível e Estratégia pedagógica
-* 🤖 **Geração automática de prompt** — estrutura otimizada com base nos parâmetros selecionados
-* ✅ **Estratégias pedagógicas combinadas** — conexões prévias, lacunas de conhecimento, analogias e contra-argumentos
-* 📋 **Cópia com 1 clique** — prompt pronto para colar diretamente no NotebookLM
-* 🔁 **Verificação de retenção embutida** — toda saída inclui 3 perguntas de nível crescente
+* ⚙️ **4 configurable dimensions** — Objective, Output, Level, and Pedagogical Strategy
+* 🤖 **Automatic prompt generation** — optimized structure based on selected parameters
+* ✅ **Combined pedagogical strategies** — prior connections, knowledge gaps, analogies, and counter-arguments
+* 📋 **1-click copy** — prompt ready to paste directly into NotebookLM
+* 🔁 **Built-in retention check** — every output includes 3 questions of increasing difficulty
+* 🌐 **EN / PT-BR toggle** — full interface and generated prompt in both languages
 
 ---
 
-## 🚀 Como usar
+## 🚀 How to Use
 
-### Acesso direto
+### Direct access
 
-Abra o arquivo `index.html` no navegador — nenhuma instalação necessária.
+Open `index.html` in your browser — no installation required.
 
 ```bash
-# Clone o repositório
+# Clone the repository
 git clone https://github.com/pedrocvaranda/notebooklm-power-prompt.git
 cd notebooklm-power-prompt
 
-# Abra no navegador
+# Open in browser
 open index.html
 ```
 
-### Seu primeiro prompt
+### Your first prompt
 
-1. **Selecione seu objetivo** — Compreensão profunda, Aplicação prática, Revisão/síntese ou Pesquisa acadêmica
-2. **Escolha a saída** — Perguntas socráticas, Mapa conceitual, Flashcards (Anki) ou Resumo executivo
-3. **Defina o nível** — Iniciante, Intermediário, Avançado ou Especialista
-4. **Ative estratégias pedagógicas** — seleção múltipla disponível
-5. Clique em **→ Gerar prompt personalizado**
-6. Copie e cole no chat do NotebookLM
-
----
-
-## 📐 Modelo
-
-### As 4 Dimensões de Configuração
-
-| # | Dimensão | Opções |
-|---|----------|--------|
-| 1 | Objetivo de aprendizado | Compreensão profunda, Aplicação prática, Revisão/síntese, Pesquisa acadêmica |
-| 2 | Saída principal | Perguntas socráticas, Mapa conceitual, Flashcards (Anki), Resumo executivo |
-| 3 | Nível de profundidade | Iniciante, Intermediário, Avançado, Especialista |
-| 4 | Estratégia pedagógica | Conexões prévias, Lacunas de conhecimento, Analogias, Contra-argumentos |
-
-### Critério de qualidade do prompt
-
-Um prompt é considerado **completo** quando inclui: varredura analítica da fonte, formato de saída estruturado, estratégias pedagógicas ativas e seção de Verificação de Retenção ao final.
-
-### As 3 seções obrigatórias do prompt gerado
-
-```
-Parâmetros (azul)      →  objetivo, nível, formato de saída e estratégias ativas
-Instruções de execução →  5 diretrizes sequenciais de análise e produção de conteúdo
-Verificação de retenção→  3 perguntas crescentes: factual → analítica → transferência
-```
+1. **Select your objective** — Deep understanding, Practical application, Review/synthesis, or Academic research
+2. **Choose the output** — Socratic questions, Concept map, Flashcards (Anki), or Executive summary
+3. **Set the level** — Beginner, Intermediate, Advanced, or Expert
+4. **Activate pedagogical strategies** — multi-select available
+5. Click **→ Generate personalized prompt**
+6. Copy and paste into the NotebookLM chat
 
 ---
 
-## 📂 Estrutura do Projeto
+## 📐 Model
+
+### The 4 Configuration Dimensions
+
+| # | Dimension | Options |
+|---|-----------|---------|
+| 1 | Learning objective | Deep understanding, Practical application, Review/synthesis, Academic research |
+| 2 | Primary output | Socratic questions, Concept map, Flashcards (Anki), Executive summary |
+| 3 | Depth level | Beginner, Intermediate, Advanced, Expert |
+| 4 | Pedagogical strategy | Prior connections, Knowledge gaps, Analogies, Counter-arguments |
+
+### Prompt quality criterion
+
+A prompt is considered **complete** when it includes: analytical scan of the source, structured output format, active pedagogical strategies, and a Retention Check section at the end.
+
+### The 3 mandatory sections of the generated prompt
+
+```
+Parameters           →  objective, level, output format, and active strategies
+Execution instructions → 5 sequential directives for analysis and content production
+Retention check      →  3 escalating questions: factual → analytical → transfer
+```
+
+---
+
+## 📂 Project Structure
 
 ```
 notebooklm-power-prompt/
 ├── README.md
-└── index.html          # Interface principal (standalone, sem dependências)
+└── index.html     # Standalone interface (no external dependencies)
 ```
 
 ---
 
-## 🧪 Exemplos de uso no NotebookLM
+## 🧪 Usage Examples
 
-### Exemplo 1: Estudo de artigo científico
+### Example 1: Studying a scientific paper
 
-Configuração sugerida:
-- Objetivo → Pesquisa acadêmica
-- Saída → Perguntas socráticas
-- Nível → Avançado
-- Estratégias → Lacunas de conhecimento + Contra-argumentos
+Suggested configuration:
+- Objective → Academic research
+- Output → Socratic questions
+- Level → Advanced
+- Strategies → Knowledge gaps + Counter-arguments
 
-### Exemplo 2: Revisão antes de prova
+### Example 2: Reviewing before an exam
 
-Configuração sugerida:
-- Objetivo → Revisão / síntese
-- Saída → Flashcards (Anki)
-- Nível → Intermediário
-- Estratégias → Conexões prévias + Analogias
+Suggested configuration:
+- Objective → Review / synthesis
+- Output → Flashcards (Anki)
+- Level → Intermediate
+- Strategies → Prior connections + Analogies
 
-### Exemplo 3: Aprendizado de novo tema
+### Example 3: Learning a new topic from scratch
 
-Configuração sugerida:
-- Objetivo → Compreensão profunda
-- Saída → Mapa conceitual
-- Nível → Iniciante
-- Estratégias → Conexões prévias + Analogias
+Suggested configuration:
+- Objective → Deep understanding
+- Output → Concept map
+- Level → Beginner
+- Strategies → Prior connections + Analogies
 
-### Exemplo 4: Exportar para Obsidian/Notion
+### Example 4: Exporting to Obsidian/Notion
 
-Após receber a resposta do NotebookLM, use o follow-up:
+After receiving NotebookLM's response, use the follow-up:
 
 ```
-"Formate tudo como Markdown para eu colar no Obsidian/Notion."
+"Format everything as Markdown so I can paste it into Obsidian/Notion."
 ```
 
 ---
 
-## ⚠️ Observações importantes
+## ⚠️ Important Notes
 
-* **Resultados dependem da qualidade da fonte** — fontes bem estruturadas produzem respostas melhores
-* **Evite perguntas genéricas** — o NotebookLM tem acesso direto ao conteúdo; seja específico
-* **Itere com follow-ups** — o prompt inicial é um ponto de partida, não o fim
-* **Ajuste o nível** — cada fonte e cada aprendiz têm dinâmicas próprias
+* **Results depend on source quality** — well-structured sources produce better responses
+* **Avoid generic questions** — NotebookLM has direct access to the content; be specific
+* **Iterate with follow-ups** — the initial prompt is a starting point, not an endpoint
+* **Adjust the level** — every source and every learner has their own dynamics
 
 ---
 
-## 👨‍🔬 Sobre o autor
+## 👨‍🔬 About the Author
 
 **Pedro Coutinho Varanda**
 
-* 🥇 **#1 Brasil** — Olimpíada Nacional de Astronomia (OBA 2025, Nota Máxima)
-* 🥈 **#2 Brasil** — OBA 2023
-* 🥉 **#3 Brasil** — OBA 2024
-* 🎯 **3× Selecionado** — International Olympiad on Astronomy and Astrophysics (IOAA)
-* 🥇 **4× Ouro** — Competição Canguru de Matemática (2022–2025)
+* 🥇 **#1 Brazil** — National Astronomy Olympiad (OBA 2025, Perfect Score)
+* 🥈 **#2 Brazil** — OBA 2023
+* 🥉 **#3 Brazil** — OBA 2024
+* 🎯 **3× Selected** — International Olympiad on Astronomy and Astrophysics (IOAA)
+* 🥇 **4× Gold** — Canguru Mathematics Competition (2022–2025)
 
-Entusiasta de ML/AI | Rio de Janeiro, Brasil 🇧🇷
+ML/AI enthusiast | Rio de Janeiro, Brazil 🇧🇷
 
 [GitHub](https://github.com/pedrocvaranda) • [Email](mailto:pedrocvaranda@gmail.com)
 
 ---
 
-## 🤝 Contribuindo
+## 🤝 Contributing
 
-Contribuições são bem-vindas! Sinta-se à vontade para abrir um Pull Request.
+Contributions are welcome! Feel free to open a Pull Request.
 
-1. Faça um fork do repositório
-2. Crie sua branch (`git checkout -b feature/NovaFuncionalidade`)
-3. Commit suas alterações (`git commit -m 'Add NovaFuncionalidade'`)
-4. Push para a branch (`git push origin feature/NovaFuncionalidade`)
-5. Abra um Pull Request
-
----
-
-## 📝 Licença
-
-Este projeto está licenciado sob a MIT License — veja o arquivo [LICENSE](LICENSE) para detalhes.
+1. Fork the repository
+2. Create your branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ---
 
-## 🔗 Projetos relacionados
+## 📝 License
 
-* [Modelo de Alocação de Caixa](https://github.com/pedrocvaranda/modelo_alocacao_caixa) — Sistema de alocação de capital com simulação de cenários e otimização por ML
-* [Varandian Optics Simulator](https://github.com/pedrocvaranda/varadian-optics-simulator) — Simulador de propagação de luz em espaços curvos
-* [Chess Trainer](https://github.com/pedrocvaranda/treinador-xadrez) — Treinador de aberturas de xadrez com IA
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🔗 Related Projects
+
+* [Cash Allocation Model](https://github.com/pedrocvaranda/modelo_alocacao_caixa) — Capital allocation system with scenario simulation and ML optimization
+* [Varandian Optics Simulator](https://github.com/pedrocvaranda/varadian-optics-simulator) — Light propagation simulator in curved spaces
+* [Chess Trainer](https://github.com/pedrocvaranda/treinador-xadrez) — AI-powered chess opening trainer
 
 ---
 

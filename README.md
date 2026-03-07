@@ -74,8 +74,7 @@ Verificação de retenção→  3 perguntas crescentes: factual → analítica �
 ```
 notebooklm-power-prompt/
 ├── README.md
-├── index.html          # Interface principal (standalone, sem dependências)
-└── assets/             # Imagens e recursos visuais
+└── index.html          # Interface principal (standalone, sem dependências)
 ```
 
 ---

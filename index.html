@@ -9,13 +9,13 @@
 
   :root {
     --bg: #0D0D0D;
-    --surface: #8C8C8C;
-    --border: #c8d4e8;
+    --surface: #1a1410;
+    --border: #3a2820;
     --accent: #F2561D;
     --accent2: #D9704A;
     --text: #BFBFBF;
-    --muted: #F2561D;
-    --tag-bg: #D9704A;
+    --muted: #8C8C8C;
+    --tag-bg: #201810;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,7 +44,7 @@
     position: absolute;
     top: -60px; left: -60px;
     width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(200,240,77,0.08) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(242,86,29,0.08) 0%, transparent 70%);
     pointer-events: none;
   }
   .badge {
@@ -53,8 +53,8 @@
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--accent);
-    background: rgba(200,240,77,0.08);
-    border: 1px solid rgba(200,240,77,0.25);
+    background: rgba(242,86,29,0.08);
+    border: 1px solid rgba(242,86,29,0.25);
     padding: 4px 10px;
     border-radius: 3px;
     margin-bottom: 8px;
@@ -103,7 +103,7 @@
   }
   .lang-btn:hover { border-color: var(--accent); color: var(--text); }
   .lang-btn.active {
-    background: rgba(200,240,77,0.1);
+    background: rgba(242,86,29,0.1);
     border-color: var(--accent);
     color: var(--accent);
   }
@@ -134,7 +134,7 @@
     padding: 20px;
     transition: border-color 0.2s;
   }
-  .config-card:hover { border-color: rgba(200,240,77,0.3); }
+  .config-card:hover { border-color: rgba(242,86,29,0.3); }
 
   .config-label {
     font-family: 'IBM Plex Mono', monospace;
@@ -165,7 +165,7 @@
   }
   .chip:hover { border-color: var(--accent); color: var(--text); }
   .chip.active {
-    background: rgba(200,240,77,0.1);
+    background: rgba(242,86,29,0.1);
     border-color: var(--accent);
     color: var(--accent);
   }
@@ -221,27 +221,27 @@
     padding: 7px 16px;
     border-radius: 4px;
     border: 1px solid var(--accent);
-    background: rgba(200,240,77,0.08);
+    background: rgba(242,86,29,0.08);
     color: var(--accent);
     cursor: pointer;
     transition: all 0.15s;
   }
-  .copy-btn:hover { background: rgba(200,240,77,0.18); }
-  .copy-btn.copied { border-color: #4deb9a; color: #4deb9a; background: rgba(77,235,154,0.1); }
+  .copy-btn:hover { background: rgba(242,86,29,0.18); }
+  .copy-btn.copied { border-color: #D9704A; color: #D9704A; background: rgba(217,112,74,0.1); }
 
   #prompt-output {
     padding: 28px;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12.5px;
     line-height: 1.85;
-    color: #c8c8d8;
+    color: #c8a898;
     white-space: pre-wrap;
     word-break: break-word;
     min-height: 200px;
   }
 
   #prompt-output .hl-section { color: var(--accent); font-weight: 500; }
-  #prompt-output .hl-bracket { color: #7b61ff; }
+  #prompt-output .hl-bracket { color: #D9704A; }
 
   /* GENERATE BTN */
   .generate-btn {
@@ -255,13 +255,13 @@
     letter-spacing: 0.05em;
     text-transform: uppercase;
     background: var(--accent);
-    color: #0d0d0f;
+    color: #0D0D0D;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s;
   }
-  .generate-btn:hover { background: #d9ff55; transform: translateY(-1px); }
+  .generate-btn:hover { background: #d94a10; transform: translateY(-1px); }
   .generate-btn:active { transform: translateY(0); }
 
   /* STATIC PROMPT SECTIONS */
@@ -285,7 +285,7 @@
   .prompt-block p, .prompt-block li {
     font-size: 13.5px;
     line-height: 1.7;
-    color: #c0c0d0;
+    color: #b0a098;
   }
   .prompt-block ul { padding-left: 18px; }
   .prompt-block li { margin-bottom: 4px; }
@@ -294,7 +294,7 @@
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
     color: var(--accent);
-    background: rgba(200,240,77,0.08);
+    background: rgba(242,86,29,0.08);
     padding: 2px 6px;
     border-radius: 3px;
   }
@@ -335,27 +335,22 @@
 <div class="container">
 
   <div class="config-grid">
-
     <div class="config-card">
       <div class="config-label" id="label-objetivo"></div>
       <div class="chip-group" id="chips-objetivo"></div>
     </div>
-
     <div class="config-card">
       <div class="config-label" id="label-saida"></div>
       <div class="chip-group" id="chips-saida"></div>
     </div>
-
     <div class="config-card">
       <div class="config-label" id="label-nivel"></div>
       <div class="chip-group" id="chips-nivel"></div>
     </div>
-
     <div class="config-card">
       <div class="config-label" id="label-estrategia"></div>
       <div class="chip-group" id="chips-estrategia"></div>
     </div>
-
   </div>
 
   <button class="generate-btn" id="generate-btn" onclick="generatePrompt()"></button>
@@ -376,12 +371,10 @@
     <div class="prompt-block-title" id="step1-title"></div>
     <p id="step1-body"></p>
   </div>
-
   <div class="prompt-block">
     <div class="prompt-block-title" id="step2-title"></div>
     <p id="step2-body"></p>
   </div>
-
   <div class="prompt-block">
     <div class="prompt-block-title" id="step3-title"></div>
     <ul id="step3-list"></ul>
@@ -596,7 +589,6 @@ BEGIN the analysis now.
   };
 
   let currentLang = 'pt';
-  const singleGroups = ['chips-objetivo', 'chips-saida', 'chips-nivel'];
 
   function setLang(lang) {
     currentLang = lang;
@@ -625,10 +617,7 @@ BEGIN the analysis now.
     document.getElementById('step2-body').innerHTML = t.step2Body;
     document.getElementById('step3-title').textContent = t.step3Title;
     document.getElementById('tip-note').textContent = t.tip;
-
-    const step3List = document.getElementById('step3-list');
-    step3List.innerHTML = t.step3Items.map(item => `<li>${item}</li>`).join('');
-
+    document.getElementById('step3-list').innerHTML = t.step3Items.map(item => `<li>${item}</li>`).join('');
     renderChips('chips-objetivo', t.chipsObjetivo, true);
     renderChips('chips-saida', t.chipsSaida, true);
     renderChips('chips-nivel', t.chipsNivel, true);
@@ -667,9 +656,7 @@ BEGIN the analysis now.
       ? estrategias.map(e => `• ${e}`).join('\n')
       : `• ${t.chipsEstrategia[0].val}`;
 
-    const estratApply = estrategias
-      .map(e => t.estratApplyMap[e] || '')
-      .join('');
+    const estratApply = estrategias.map(e => t.estratApplyMap[e] || '').join('');
 
     const prompt = t.promptHeader
       .replace(/{objetivo}/g, objetivo)
@@ -699,7 +686,6 @@ BEGIN the analysis now.
     });
   }
 
-  // Init
   renderUI();
   generatePrompt();
 </script>

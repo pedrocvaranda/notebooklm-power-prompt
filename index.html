@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NotebookLM · Power Prompt</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --bg: #F2F2F2;
+    --surface: #ffffff;
+    --border: #c8d4e8;
+    --accent: #0439D9;
+    --accent2: #5086F2;
+    --text: #011140;
+    --muted: #758EBF;
+    --tag-bg: #e8edf8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 32px 48px 28px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(4,57,216,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(4,57,216,0.08);
+    border: 1px solid rgba(4,57,216,0.25);
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* CONFIG SECTION */
+  .config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .config-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .config-card:hover { border-color: rgba(4,57,216,0.35); }
+
+  .config-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--tag-bg);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--text); }
+  .chip.active {
+    background: rgba(4,57,216,0.08);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* SEPARATOR */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 48px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* PROMPT OUTPUT */
+  .prompt-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+
+  .prompt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .prompt-header-left {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .copy-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    padding: 7px 16px;
+    border-radius: 4px;
+    border: 1px solid var(--accent);
+    background: rgba(4,57,216,0.06);
+    color: var(--accent);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { background: rgba(4,57,216,0.14); }
+  .copy-btn.copied { border-color: #5086F2; color: #5086F2; background: rgba(80,134,242,0.1); }
+
+  #prompt-output {
+    padding: 28px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: #2a3f6e;
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 200px;
+  }
+
+  /* HIGHLIGHTS inside prompt */
+  #prompt-output .hl-section {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  #prompt-output .hl-bracket {
+    color: #5086F2;
+  }
+
+  /* GENERATE BTN */
+  .generate-btn {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #F2F2F2;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .generate-btn:hover { background: #5086F2; transform: translateY(-1px); }
+  .generate-btn:active { transform: translateY(0); }
+
+  /* STATIC PROMPT SECTIONS */
+  .prompt-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .prompt-block-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 10px;
+  }
+  .prompt-block p, .prompt-block li {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #2a3f6e;
+  }
+  .prompt-block ul { padding-left: 18px; }
+  .prompt-block li { margin-bottom: 4px; }
+
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(4,57,216,0.07);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 24px;
+    line-height: 1.6;
+    padding: 14px 18px;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+  }
+
+  @media (max-width: 600px) {
+    header, .container { padding-left: 20px; padding-right: 20px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="badge">NotebookLM · Power Prompt</div>
+    <h1>Aprenda mais.<br><span>Esqueça menos.</span></h1>
+    <p class="subtitle">Gere um prompt de alta performance personalizado para extrair o máximo de qualquer fonte no NotebookLM.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- CONFIG -->
+  <div class="config-grid">
+
+    <div class="config-card">
+      <div class="config-label">Objetivo de aprendizado</div>
+      <div class="chip-group" id="chips-objetivo">
+        <div class="chip active" data-val="compreensão profunda">Compreensão profunda</div>
+        <div class="chip" data-val="aplicação prática">Aplicação prática</div>
+        <div class="chip" data-val="revisão e síntese">Revisão / síntese</div>
+        <div class="chip" data-val="pesquisa acadêmica">Pesquisa acadêmica</div>
+      </div>
+    </div>
+
+    <div class="config-card">
+      <div class="config-label">Saída principal</div>
+      <div class="chip-group" id="chips-saida">
+        <div class="chip active" data-val="perguntas socráticas + respostas">Perguntas socráticas</div>
+        <div class="chip" data-val="mapa conceitual em texto">Mapa conceitual</div>
+        <div class="chip" data-val="flashcards estilo Anki">Flashcards (Anki)</div>
+        <div class="chip" data-val="resumo executivo estruturado">Resumo executivo</div>
+      </div>
+    </div>
+
+    <div class="config-card">
+      <div class="config-label">Nível de profundidade</div>
+      <div class="chip-group" id="chips-nivel">
+        <div class="chip" data-val="iniciante">Iniciante</div>
+        <div class="chip active" data-val="intermediário">Intermediário</div>
+        <div class="chip" data-val="avançado">Avançado</div>
+        <div class="chip" data-val="especialista">Especialista</div>
+      </div>
+    </div>
+
+    <div class="config-card">
+      <div class="config-label">Estratégia pedagógica</div>
+      <div class="chip-group" id="chips-estrategia">
+        <div class="chip active" data-val="conexões com conhecimento prévio">Conexões prévias</div>
+        <div class="chip active" data-val="identificação de lacunas de conhecimento">Lacunas de conhecimento</div>
+        <div class="chip" data-val="analogias e exemplos concretos">Analogias</div>
+        <div class="chip" data-val="contra-argumentos e limitações">Contra-argumentos</div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="generate-btn" onclick="generatePrompt()">⟶ Gerar prompt personalizado</button>
+
+  <!-- OUTPUT -->
+  <div class="section-title">Prompt gerado</div>
+
+  <div class="prompt-wrapper">
+    <div class="prompt-header">
+      <span class="prompt-header-left">notebooklm_prompt.txt</span>
+      <button class="copy-btn" id="copy-btn" onclick="copyPrompt()">Copiar</button>
+    </div>
+    <div id="prompt-output">Clique em "Gerar prompt" para criar o seu prompt personalizado.</div>
+  </div>
+
+  <!-- INSTRUÇÃO DE USO -->
+  <div class="section-title">Como usar no NotebookLM</div>
+
+  <div class="prompt-block">
+    <div class="prompt-block-title">① Adicionar a fonte</div>
+    <p>No NotebookLM, clique em <code>+ Adicionar fonte</code> e cole o link desejado (YouTube, artigo, PDF, site).</p>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-block-title">② Usar o prompt no chat</div>
+    <p>Abra o painel de chat lateral. Cole o prompt gerado acima <strong>exatamente como está</strong> — ele instrui o modelo sobre o que produzir e em qual formato.</p>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-block-title">③ Iterar com follow-ups</div>
+    <ul>
+      <li>Após a resposta inicial, use: <code>"Agora aprofunde o ponto X."</code></li>
+      <li>Para testar retenção: <code>"Me faça 5 perguntas difíceis sobre o que acabou de explicar."</code></li>
+      <li>Para exportar: <code>"Formate tudo como Markdown para eu colar no Obsidian/Notion."</code></li>
+    </ul>
+  </div>
+
+  <div class="note">
+    ⚡ Dica: O NotebookLM tem acesso direto ao conteúdo da fonte. Quanto mais específico for o prompt, mais precisa e densa será a resposta — evite perguntas genéricas como "resuma isso".
+  </div>
+
+</div>
+
+<script>
+  // Chip toggle (multi-select para estratégia, single para outros)
+  const singleGroups = ['chips-objetivo','chips-saida','chips-nivel'];
+  const multiGroups = ['chips-estrategia'];
+
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const parent = chip.parentElement.id;
+      if (singleGroups.includes(parent)) {
+        chip.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      } else {
+        chip.classList.toggle('active');
+      }
+    });
+  });
+
+  function getActive(groupId) {
+    return [...document.querySelectorAll(`#${groupId} .chip.active`)].map(c => c.dataset.val);
+  }
+
+  function generatePrompt() {
+    const objetivo = getActive('chips-objetivo')[0] || 'compreensão profunda';
+    const saida = getActive('chips-saida')[0] || 'perguntas socráticas + respostas';
+    const nivel = getActive('chips-nivel')[0] || 'intermediário';
+    const estrategias = getActive('chips-estrategia');
+
+    const estratStr = estrategias.length
+      ? estrategias.map(e => `• ${e}`).join('\n')
+      : '• conexões com conhecimento prévio';
+
+    const prompt = `════════════════════════════════════════
+SISTEMA DE APRENDIZADO · NotebookLM
+════════════════════════════════════════
+
+Você é um tutor especialista com acesso exclusivo à fonte que acabei de adicionar.
+Seu objetivo é maximizar meu aprendizado com base nos seguintes parâmetros:
+
+──── PARÂMETROS ────────────────────────
+
+OBJETIVO        → ${objetivo}
+NÍVEL           → ${nivel}
+FORMATO DE SAÍDA → ${saida}
+
+ESTRATÉGIAS PEDAGÓGICAS ATIVAS:
+${estratStr}
+
+──── INSTRUÇÕES DE EXECUÇÃO ────────────
+
+1. ANTES de gerar qualquer conteúdo, faça uma varredura analítica completa
+   da fonte. Identifique: tese central, estrutura argumentativa, conceitos-chave
+   e pressupostos implícitos.
+
+2. Com base no formato "${saida}", produza o conteúdo estruturado
+   em nível "${nivel}". Seja denso e preciso — evite paráfrases superficiais.
+
+3. Para cada conceito principal, aplique as estratégias ativas:
+   ${estrategias.includes('conexões com conhecimento prévio') ? '→ Conecte com conhecimentos que um aprendiz desse nível provavelmente já tem.' : ''}
+   ${estrategias.includes('identificação de lacunas de conhecimento') ? '→ Aponte explicitamente o que a fonte NÃO cobre ou deixa em aberto.' : ''}
+   ${estrategias.includes('analogias e exemplos concretos') ? '→ Construa pelo menos uma analogia memorável por conceito abstrato.' : ''}
+   ${estrategias.includes('contra-argumentos e limitações') ? '→ Para cada afirmação forte, apresente a perspectiva crítica oposta.' : ''}
+
+4. Ao final, inclua obrigatoriamente:
+   ┌─ VERIFICAÇÃO DE RETENÇÃO ──────────────────────────────┐
+   │  3 perguntas de nível crescente (factual → analítica    │
+   │  → transferência) para eu testar minha compreensão.     │
+   └────────────────────────────────────────────────────────┘
+
+5. Se houver ambiguidade na fonte, declare explicitamente em vez de inferir.
+
+──── FORMATO DE RESPOSTA ───────────────
+
+• Use Markdown com hierarquia clara (##, ###, listas, negrito)
+• Separe blocos conceituais com linhas divisórias
+• Máximo de 3 níveis de aninhamento
+• Termine sempre com a seção de Verificação de Retenção
+
+════════════════════════════════════════
+INICIE a análise agora.
+════════════════════════════════════════`;
+
+    document.getElementById('prompt-output').textContent = prompt;
+    document.getElementById('copy-btn').classList.remove('copied');
+    document.getElementById('copy-btn').textContent = 'Copiar';
+  }
+
+  function copyPrompt() {
+    const text = document.getElementById('prompt-output').textContent;
+    if (text.startsWith('Clique')) return;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = '✓ Copiado';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copiar';
+        btn.classList.remove('copied');
+      }, 2500);
+    });
+  }
+
+  // Generate on load with defaults
+  generatePrompt();
+</script>
+</body>
+</html>

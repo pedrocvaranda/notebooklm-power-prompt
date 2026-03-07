@@ -34,6 +34,7 @@
     padding: 32px 48px 28px;
     display: flex;
     align-items: flex-end;
+    justify-content: space-between;
     gap: 20px;
     position: relative;
     overflow: hidden;
@@ -43,7 +44,7 @@
     position: absolute;
     top: -60px; left: -60px;
     width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(4,57,216,0.06) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(200,240,77,0.08) 0%, transparent 70%);
     pointer-events: none;
   }
   .badge {
@@ -52,8 +53,8 @@
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--accent);
-    background: rgba(4,57,216,0.08);
-    border: 1px solid rgba(4,57,216,0.25);
+    background: rgba(200,240,77,0.08);
+    border: 1px solid rgba(200,240,77,0.25);
     padding: 4px 10px;
     border-radius: 3px;
     margin-bottom: 8px;
@@ -74,6 +75,41 @@
     max-width: 500px;
     line-height: 1.6;
     margin-top: 8px;
+  }
+
+  /* LANGUAGE TOGGLE */
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .lang-btn {
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .lang-btn:hover { border-color: var(--accent); color: var(--text); }
+  .lang-btn.active {
+    background: rgba(200,240,77,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .lang-sep {
+    color: var(--border);
+    font-size: 13px;
   }
 
   /* MAIN LAYOUT */
@@ -98,7 +134,7 @@
     padding: 20px;
     transition: border-color 0.2s;
   }
-  .config-card:hover { border-color: rgba(4,57,216,0.35); }
+  .config-card:hover { border-color: rgba(200,240,77,0.3); }
 
   .config-label {
     font-family: 'IBM Plex Mono', monospace;
@@ -129,7 +165,7 @@
   }
   .chip:hover { border-color: var(--accent); color: var(--text); }
   .chip.active {
-    background: rgba(4,57,216,0.08);
+    background: rgba(200,240,77,0.1);
     border-color: var(--accent);
     color: var(--accent);
   }
@@ -185,33 +221,27 @@
     padding: 7px 16px;
     border-radius: 4px;
     border: 1px solid var(--accent);
-    background: rgba(4,57,216,0.06);
+    background: rgba(200,240,77,0.08);
     color: var(--accent);
     cursor: pointer;
     transition: all 0.15s;
   }
-  .copy-btn:hover { background: rgba(4,57,216,0.14); }
-  .copy-btn.copied { border-color: #5086F2; color: #5086F2; background: rgba(80,134,242,0.1); }
+  .copy-btn:hover { background: rgba(200,240,77,0.18); }
+  .copy-btn.copied { border-color: #4deb9a; color: #4deb9a; background: rgba(77,235,154,0.1); }
 
   #prompt-output {
     padding: 28px;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12.5px;
     line-height: 1.85;
-    color: #2a3f6e;
+    color: #c8c8d8;
     white-space: pre-wrap;
     word-break: break-word;
     min-height: 200px;
   }
 
-  /* HIGHLIGHTS inside prompt */
-  #prompt-output .hl-section {
-    color: var(--accent);
-    font-weight: 500;
-  }
-  #prompt-output .hl-bracket {
-    color: #5086F2;
-  }
+  #prompt-output .hl-section { color: var(--accent); font-weight: 500; }
+  #prompt-output .hl-bracket { color: #7b61ff; }
 
   /* GENERATE BTN */
   .generate-btn {
@@ -225,13 +255,13 @@
     letter-spacing: 0.05em;
     text-transform: uppercase;
     background: var(--accent);
-    color: #F2F2F2;
+    color: #0d0d0f;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s;
   }
-  .generate-btn:hover { background: #5086F2; transform: translateY(-1px); }
+  .generate-btn:hover { background: #d9ff55; transform: translateY(-1px); }
   .generate-btn:active { transform: translateY(0); }
 
   /* STATIC PROMPT SECTIONS */
@@ -255,7 +285,7 @@
   .prompt-block p, .prompt-block li {
     font-size: 13.5px;
     line-height: 1.7;
-    color: #2a3f6e;
+    color: #c0c0d0;
   }
   .prompt-block ul { padding-left: 18px; }
   .prompt-block li { margin-bottom: 4px; }
@@ -264,7 +294,7 @@
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
     color: var(--accent);
-    background: rgba(4,57,216,0.07);
+    background: rgba(200,240,77,0.08);
     padding: 2px 6px;
     border-radius: 3px;
   }
@@ -281,7 +311,8 @@
   }
 
   @media (max-width: 600px) {
-    header, .container { padding-left: 20px; padding-right: 20px; }
+    header { flex-direction: column; align-items: flex-start; padding-left: 20px; padding-right: 20px; }
+    .container { padding-left: 20px; padding-right: 20px; }
     h1 { font-size: 28px; }
   }
 </style>
@@ -291,131 +322,126 @@
 <header>
   <div>
     <div class="badge">NotebookLM · Power Prompt</div>
-    <h1>Aprenda mais.<br><span>Esqueça menos.</span></h1>
-    <p class="subtitle">Gere um prompt de alta performance personalizado para extrair o máximo de qualquer fonte no NotebookLM.</p>
+    <h1 id="h1-main"></h1>
+    <p class="subtitle" id="subtitle-main"></p>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-pt" onclick="setLang('pt')">PT-BR</button>
+    <span class="lang-sep">|</span>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- CONFIG -->
   <div class="config-grid">
 
     <div class="config-card">
-      <div class="config-label">Objetivo de aprendizado</div>
-      <div class="chip-group" id="chips-objetivo">
-        <div class="chip active" data-val="compreensão profunda">Compreensão profunda</div>
-        <div class="chip" data-val="aplicação prática">Aplicação prática</div>
-        <div class="chip" data-val="revisão e síntese">Revisão / síntese</div>
-        <div class="chip" data-val="pesquisa acadêmica">Pesquisa acadêmica</div>
-      </div>
+      <div class="config-label" id="label-objetivo"></div>
+      <div class="chip-group" id="chips-objetivo"></div>
     </div>
 
     <div class="config-card">
-      <div class="config-label">Saída principal</div>
-      <div class="chip-group" id="chips-saida">
-        <div class="chip active" data-val="perguntas socráticas + respostas">Perguntas socráticas</div>
-        <div class="chip" data-val="mapa conceitual em texto">Mapa conceitual</div>
-        <div class="chip" data-val="flashcards estilo Anki">Flashcards (Anki)</div>
-        <div class="chip" data-val="resumo executivo estruturado">Resumo executivo</div>
-      </div>
+      <div class="config-label" id="label-saida"></div>
+      <div class="chip-group" id="chips-saida"></div>
     </div>
 
     <div class="config-card">
-      <div class="config-label">Nível de profundidade</div>
-      <div class="chip-group" id="chips-nivel">
-        <div class="chip" data-val="iniciante">Iniciante</div>
-        <div class="chip active" data-val="intermediário">Intermediário</div>
-        <div class="chip" data-val="avançado">Avançado</div>
-        <div class="chip" data-val="especialista">Especialista</div>
-      </div>
+      <div class="config-label" id="label-nivel"></div>
+      <div class="chip-group" id="chips-nivel"></div>
     </div>
 
     <div class="config-card">
-      <div class="config-label">Estratégia pedagógica</div>
-      <div class="chip-group" id="chips-estrategia">
-        <div class="chip active" data-val="conexões com conhecimento prévio">Conexões prévias</div>
-        <div class="chip active" data-val="identificação de lacunas de conhecimento">Lacunas de conhecimento</div>
-        <div class="chip" data-val="analogias e exemplos concretos">Analogias</div>
-        <div class="chip" data-val="contra-argumentos e limitações">Contra-argumentos</div>
-      </div>
+      <div class="config-label" id="label-estrategia"></div>
+      <div class="chip-group" id="chips-estrategia"></div>
     </div>
 
   </div>
 
-  <button class="generate-btn" onclick="generatePrompt()">⟶ Gerar prompt personalizado</button>
+  <button class="generate-btn" id="generate-btn" onclick="generatePrompt()"></button>
 
-  <!-- OUTPUT -->
-  <div class="section-title">Prompt gerado</div>
+  <div class="section-title" id="section-output"></div>
 
   <div class="prompt-wrapper">
     <div class="prompt-header">
       <span class="prompt-header-left">notebooklm_prompt.txt</span>
-      <button class="copy-btn" id="copy-btn" onclick="copyPrompt()">Copiar</button>
+      <button class="copy-btn" id="copy-btn" onclick="copyPrompt()"></button>
     </div>
-    <div id="prompt-output">Clique em "Gerar prompt" para criar o seu prompt personalizado.</div>
+    <div id="prompt-output"></div>
   </div>
 
-  <!-- INSTRUÇÃO DE USO -->
-  <div class="section-title">Como usar no NotebookLM</div>
+  <div class="section-title" id="section-howto"></div>
 
   <div class="prompt-block">
-    <div class="prompt-block-title">① Adicionar a fonte</div>
-    <p>No NotebookLM, clique em <code>+ Adicionar fonte</code> e cole o link desejado (YouTube, artigo, PDF, site).</p>
-  </div>
-
-  <div class="prompt-block">
-    <div class="prompt-block-title">② Usar o prompt no chat</div>
-    <p>Abra o painel de chat lateral. Cole o prompt gerado acima <strong>exatamente como está</strong> — ele instrui o modelo sobre o que produzir e em qual formato.</p>
+    <div class="prompt-block-title" id="step1-title"></div>
+    <p id="step1-body"></p>
   </div>
 
   <div class="prompt-block">
-    <div class="prompt-block-title">③ Iterar com follow-ups</div>
-    <ul>
-      <li>Após a resposta inicial, use: <code>"Agora aprofunde o ponto X."</code></li>
-      <li>Para testar retenção: <code>"Me faça 5 perguntas difíceis sobre o que acabou de explicar."</code></li>
-      <li>Para exportar: <code>"Formate tudo como Markdown para eu colar no Obsidian/Notion."</code></li>
-    </ul>
+    <div class="prompt-block-title" id="step2-title"></div>
+    <p id="step2-body"></p>
   </div>
 
-  <div class="note">
-    ⚡ Dica: O NotebookLM tem acesso direto ao conteúdo da fonte. Quanto mais específico for o prompt, mais precisa e densa será a resposta — evite perguntas genéricas como "resuma isso".
+  <div class="prompt-block">
+    <div class="prompt-block-title" id="step3-title"></div>
+    <ul id="step3-list"></ul>
   </div>
+
+  <div class="note" id="tip-note"></div>
 
 </div>
 
 <script>
-  // Chip toggle (multi-select para estratégia, single para outros)
-  const singleGroups = ['chips-objetivo','chips-saida','chips-nivel'];
-  const multiGroups = ['chips-estrategia'];
-
-  document.querySelectorAll('.chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      const parent = chip.parentElement.id;
-      if (singleGroups.includes(parent)) {
-        chip.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-      } else {
-        chip.classList.toggle('active');
-      }
-    });
-  });
-
-  function getActive(groupId) {
-    return [...document.querySelectorAll(`#${groupId} .chip.active`)].map(c => c.dataset.val);
-  }
-
-  function generatePrompt() {
-    const objetivo = getActive('chips-objetivo')[0] || 'compreensão profunda';
-    const saida = getActive('chips-saida')[0] || 'perguntas socráticas + respostas';
-    const nivel = getActive('chips-nivel')[0] || 'intermediário';
-    const estrategias = getActive('chips-estrategia');
-
-    const estratStr = estrategias.length
-      ? estrategias.map(e => `• ${e}`).join('\n')
-      : '• conexões com conhecimento prévio';
-
-    const prompt = `════════════════════════════════════════
+  const i18n = {
+    pt: {
+      h1: 'Aprenda mais.<br><span>Esqueça menos.</span>',
+      subtitle: 'Gere um prompt de alta performance personalizado para extrair o máximo de qualquer fonte no NotebookLM.',
+      labelObjetivo: 'Objetivo de aprendizado',
+      labelSaida: 'Saída principal',
+      labelNivel: 'Nível de profundidade',
+      labelEstrategia: 'Estratégia pedagógica',
+      chipsObjetivo: [
+        { val: 'compreensão profunda', label: 'Compreensão profunda', active: true },
+        { val: 'aplicação prática', label: 'Aplicação prática' },
+        { val: 'revisão e síntese', label: 'Revisão / síntese' },
+        { val: 'pesquisa acadêmica', label: 'Pesquisa acadêmica' },
+      ],
+      chipsSaida: [
+        { val: 'perguntas socráticas + respostas', label: 'Perguntas socráticas', active: true },
+        { val: 'mapa conceitual em texto', label: 'Mapa conceitual' },
+        { val: 'flashcards estilo Anki', label: 'Flashcards (Anki)' },
+        { val: 'resumo executivo estruturado', label: 'Resumo executivo' },
+      ],
+      chipsNivel: [
+        { val: 'iniciante', label: 'Iniciante' },
+        { val: 'intermediário', label: 'Intermediário', active: true },
+        { val: 'avançado', label: 'Avançado' },
+        { val: 'especialista', label: 'Especialista' },
+      ],
+      chipsEstrategia: [
+        { val: 'conexões com conhecimento prévio', label: 'Conexões prévias', active: true },
+        { val: 'identificação de lacunas de conhecimento', label: 'Lacunas de conhecimento', active: true },
+        { val: 'analogias e exemplos concretos', label: 'Analogias' },
+        { val: 'contra-argumentos e limitações', label: 'Contra-argumentos' },
+      ],
+      generateBtn: '⟶ Gerar prompt personalizado',
+      sectionOutput: 'Prompt gerado',
+      copyBtn: 'Copiar',
+      copiedBtn: '✓ Copiado',
+      sectionHowto: 'Como usar no NotebookLM',
+      step1Title: '① Adicionar a fonte',
+      step1Body: 'No NotebookLM, clique em <code>+ Adicionar fonte</code> e cole o link desejado (YouTube, artigo, PDF, site).',
+      step2Title: '② Usar o prompt no chat',
+      step2Body: 'Abra o painel de chat lateral. Cole o prompt gerado acima <strong>exatamente como está</strong> — ele instrui o modelo sobre o que produzir e em qual formato.',
+      step3Title: '③ Iterar com follow-ups',
+      step3Items: [
+        'Após a resposta inicial, use: <code>"Agora aprofunde o ponto X."</code>',
+        'Para testar retenção: <code>"Me faça 5 perguntas difíceis sobre o que acabou de explicar."</code>',
+        'Para exportar: <code>"Formate tudo como Markdown para eu colar no Obsidian/Notion."</code>',
+      ],
+      tip: '⚡ Dica: O NotebookLM tem acesso direto ao conteúdo da fonte. Quanto mais específico for o prompt, mais precisa e densa será a resposta — evite perguntas genéricas como "resuma isso".',
+      promptPlaceholder: 'Clique em "Gerar prompt" para criar o seu prompt personalizado.',
+      promptHeader: `════════════════════════════════════════
 SISTEMA DE APRENDIZADO · NotebookLM
 ════════════════════════════════════════
 
@@ -424,12 +450,12 @@ Seu objetivo é maximizar meu aprendizado com base nos seguintes parâmetros:
 
 ──── PARÂMETROS ────────────────────────
 
-OBJETIVO        → ${objetivo}
-NÍVEL           → ${nivel}
-FORMATO DE SAÍDA → ${saida}
+OBJETIVO         → {objetivo}
+NÍVEL            → {nivel}
+FORMATO DE SAÍDA → {saida}
 
 ESTRATÉGIAS PEDAGÓGICAS ATIVAS:
-${estratStr}
+{estratStr}
 
 ──── INSTRUÇÕES DE EXECUÇÃO ────────────
 
@@ -437,15 +463,11 @@ ${estratStr}
    da fonte. Identifique: tese central, estrutura argumentativa, conceitos-chave
    e pressupostos implícitos.
 
-2. Com base no formato "${saida}", produza o conteúdo estruturado
-   em nível "${nivel}". Seja denso e preciso — evite paráfrases superficiais.
+2. Com base no formato "{saida}", produza o conteúdo estruturado
+   em nível "{nivel}". Seja denso e preciso — evite paráfrases superficiais.
 
 3. Para cada conceito principal, aplique as estratégias ativas:
-   ${estrategias.includes('conexões com conhecimento prévio') ? '→ Conecte com conhecimentos que um aprendiz desse nível provavelmente já tem.' : ''}
-   ${estrategias.includes('identificação de lacunas de conhecimento') ? '→ Aponte explicitamente o que a fonte NÃO cobre ou deixa em aberto.' : ''}
-   ${estrategias.includes('analogias e exemplos concretos') ? '→ Construa pelo menos uma analogia memorável por conceito abstrato.' : ''}
-   ${estrategias.includes('contra-argumentos e limitações') ? '→ Para cada afirmação forte, apresente a perspectiva crítica oposta.' : ''}
-
+{estratApply}
 4. Ao final, inclua obrigatoriamente:
    ┌─ VERIFICAÇÃO DE RETENÇÃO ──────────────────────────────┐
    │  3 perguntas de nível crescente (factual → analítica    │
@@ -463,28 +485,222 @@ ${estratStr}
 
 ════════════════════════════════════════
 INICIE a análise agora.
-════════════════════════════════════════`;
+════════════════════════════════════════`,
+      estratApplyMap: {
+        'conexões com conhecimento prévio': '   → Conecte com conhecimentos que um aprendiz desse nível provavelmente já tem.\n',
+        'identificação de lacunas de conhecimento': '   → Aponte explicitamente o que a fonte NÃO cobre ou deixa em aberto.\n',
+        'analogias e exemplos concretos': '   → Construa pelo menos uma analogia memorável por conceito abstrato.\n',
+        'contra-argumentos e limitações': '   → Para cada afirmação forte, apresente a perspectiva crítica oposta.\n',
+      },
+    },
+    en: {
+      h1: 'Learn more.<br><span>Forget less.</span>',
+      subtitle: 'Generate a high-performance, personalized prompt to get the most out of any source in NotebookLM.',
+      labelObjetivo: 'Learning objective',
+      labelSaida: 'Primary output',
+      labelNivel: 'Depth level',
+      labelEstrategia: 'Pedagogical strategy',
+      chipsObjetivo: [
+        { val: 'deep understanding', label: 'Deep understanding', active: true },
+        { val: 'practical application', label: 'Practical application' },
+        { val: 'review and synthesis', label: 'Review / synthesis' },
+        { val: 'academic research', label: 'Academic research' },
+      ],
+      chipsSaida: [
+        { val: 'socratic questions + answers', label: 'Socratic questions', active: true },
+        { val: 'text-based concept map', label: 'Concept map' },
+        { val: 'Anki-style flashcards', label: 'Flashcards (Anki)' },
+        { val: 'structured executive summary', label: 'Executive summary' },
+      ],
+      chipsNivel: [
+        { val: 'beginner', label: 'Beginner' },
+        { val: 'intermediate', label: 'Intermediate', active: true },
+        { val: 'advanced', label: 'Advanced' },
+        { val: 'expert', label: 'Expert' },
+      ],
+      chipsEstrategia: [
+        { val: 'connections to prior knowledge', label: 'Prior connections', active: true },
+        { val: 'identification of knowledge gaps', label: 'Knowledge gaps', active: true },
+        { val: 'analogies and concrete examples', label: 'Analogies' },
+        { val: 'counter-arguments and limitations', label: 'Counter-arguments' },
+      ],
+      generateBtn: '⟶ Generate personalized prompt',
+      sectionOutput: 'Generated prompt',
+      copyBtn: 'Copy',
+      copiedBtn: '✓ Copied',
+      sectionHowto: 'How to use in NotebookLM',
+      step1Title: '① Add the source',
+      step1Body: 'In NotebookLM, click <code>+ Add source</code> and paste the desired link (YouTube, article, PDF, website).',
+      step2Title: '② Use the prompt in the chat',
+      step2Body: 'Open the side chat panel. Paste the generated prompt <strong>exactly as-is</strong> — it instructs the model on what to produce and in which format.',
+      step3Title: '③ Iterate with follow-ups',
+      step3Items: [
+        'After the initial response, use: <code>"Now go deeper on point X."</code>',
+        'To test retention: <code>"Give me 5 hard questions about what you just explained."</code>',
+        'To export: <code>"Format everything as Markdown so I can paste it into Obsidian/Notion."</code>',
+      ],
+      tip: '⚡ Tip: NotebookLM has direct access to the source content. The more specific your prompt, the more precise and dense the response — avoid generic questions like "summarize this".',
+      promptPlaceholder: 'Click "Generate prompt" to create your personalized prompt.',
+      promptHeader: `════════════════════════════════════════
+LEARNING SYSTEM · NotebookLM
+════════════════════════════════════════
+
+You are an expert tutor with exclusive access to the source I just added.
+Your goal is to maximize my learning based on the following parameters:
+
+──── PARAMETERS ────────────────────────
+
+OBJECTIVE      → {objetivo}
+LEVEL          → {nivel}
+OUTPUT FORMAT  → {saida}
+
+ACTIVE PEDAGOGICAL STRATEGIES:
+{estratStr}
+
+──── EXECUTION INSTRUCTIONS ────────────
+
+1. BEFORE generating any content, perform a complete analytical scan
+   of the source. Identify: central thesis, argumentative structure,
+   key concepts, and implicit assumptions.
+
+2. Based on the format "{saida}", produce structured content
+   at "{nivel}" level. Be dense and precise — avoid surface-level paraphrasing.
+
+3. For each key concept, apply the active strategies:
+{estratApply}
+4. At the end, always include:
+   ┌─ RETENTION CHECK ──────────────────────────────────────┐
+   │  3 questions of increasing difficulty (factual →        │
+   │  analytical → transfer) for me to test my understanding.│
+   └────────────────────────────────────────────────────────┘
+
+5. If there is ambiguity in the source, state it explicitly rather than inferring.
+
+──── RESPONSE FORMAT ───────────────────
+
+• Use Markdown with clear hierarchy (##, ###, lists, bold)
+• Separate conceptual blocks with dividing lines
+• Maximum 3 levels of nesting
+• Always end with the Retention Check section
+
+════════════════════════════════════════
+BEGIN the analysis now.
+════════════════════════════════════════`,
+      estratApplyMap: {
+        'connections to prior knowledge': '   → Connect to knowledge a learner at this level likely already has.\n',
+        'identification of knowledge gaps': '   → Explicitly point out what the source does NOT cover or leaves open.\n',
+        'analogies and concrete examples': '   → Build at least one memorable analogy for each abstract concept.\n',
+        'counter-arguments and limitations': '   → For each strong claim, present the opposing critical perspective.\n',
+      },
+    },
+  };
+
+  let currentLang = 'pt';
+  const singleGroups = ['chips-objetivo', 'chips-saida', 'chips-nivel'];
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    renderUI();
+    generatePrompt();
+  }
+
+  function renderUI() {
+    const t = i18n[currentLang];
+    document.getElementById('h1-main').innerHTML = t.h1;
+    document.getElementById('subtitle-main').textContent = t.subtitle;
+    document.getElementById('label-objetivo').textContent = t.labelObjetivo;
+    document.getElementById('label-saida').textContent = t.labelSaida;
+    document.getElementById('label-nivel').textContent = t.labelNivel;
+    document.getElementById('label-estrategia').textContent = t.labelEstrategia;
+    document.getElementById('generate-btn').textContent = t.generateBtn;
+    document.getElementById('section-output').textContent = t.sectionOutput;
+    document.getElementById('copy-btn').textContent = t.copyBtn;
+    document.getElementById('section-howto').textContent = t.sectionHowto;
+    document.getElementById('step1-title').textContent = t.step1Title;
+    document.getElementById('step1-body').innerHTML = t.step1Body;
+    document.getElementById('step2-title').textContent = t.step2Title;
+    document.getElementById('step2-body').innerHTML = t.step2Body;
+    document.getElementById('step3-title').textContent = t.step3Title;
+    document.getElementById('tip-note').textContent = t.tip;
+
+    const step3List = document.getElementById('step3-list');
+    step3List.innerHTML = t.step3Items.map(item => `<li>${item}</li>`).join('');
+
+    renderChips('chips-objetivo', t.chipsObjetivo, true);
+    renderChips('chips-saida', t.chipsSaida, true);
+    renderChips('chips-nivel', t.chipsNivel, true);
+    renderChips('chips-estrategia', t.chipsEstrategia, false);
+  }
+
+  function renderChips(groupId, chips, single) {
+    const container = document.getElementById(groupId);
+    container.innerHTML = chips.map(c =>
+      `<div class="chip${c.active ? ' active' : ''}" data-val="${c.val}">${c.label}</div>`
+    ).join('');
+    container.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (single) {
+          container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+        } else {
+          chip.classList.toggle('active');
+        }
+      });
+    });
+  }
+
+  function getActive(groupId) {
+    return [...document.querySelectorAll(`#${groupId} .chip.active`)].map(c => c.dataset.val);
+  }
+
+  function generatePrompt() {
+    const t = i18n[currentLang];
+    const objetivo = getActive('chips-objetivo')[0] || t.chipsObjetivo[0].val;
+    const saida = getActive('chips-saida')[0] || t.chipsSaida[0].val;
+    const nivel = getActive('chips-nivel')[0] || t.chipsNivel[1].val;
+    const estrategias = getActive('chips-estrategia');
+
+    const estratStr = estrategias.length
+      ? estrategias.map(e => `• ${e}`).join('\n')
+      : `• ${t.chipsEstrategia[0].val}`;
+
+    const estratApply = estrategias
+      .map(e => t.estratApplyMap[e] || '')
+      .join('');
+
+    const prompt = t.promptHeader
+      .replace(/{objetivo}/g, objetivo)
+      .replace(/{saida}/g, saida)
+      .replace(/{nivel}/g, nivel)
+      .replace(/{estratStr}/g, estratStr)
+      .replace(/{estratApply}/g, estratApply);
 
     document.getElementById('prompt-output').textContent = prompt;
-    document.getElementById('copy-btn').classList.remove('copied');
-    document.getElementById('copy-btn').textContent = 'Copiar';
+    const btn = document.getElementById('copy-btn');
+    btn.classList.remove('copied');
+    btn.textContent = t.copyBtn;
   }
 
   function copyPrompt() {
+    const t = i18n[currentLang];
     const text = document.getElementById('prompt-output').textContent;
-    if (text.startsWith('Clique')) return;
+    if (text === t.promptPlaceholder) return;
     navigator.clipboard.writeText(text).then(() => {
       const btn = document.getElementById('copy-btn');
-      btn.textContent = '✓ Copiado';
+      btn.textContent = t.copiedBtn;
       btn.classList.add('copied');
       setTimeout(() => {
-        btn.textContent = 'Copiar';
+        btn.textContent = t.copyBtn;
         btn.classList.remove('copied');
       }, 2500);
     });
   }
 
-  // Generate on load with defaults
+  // Init
+  renderUI();
   generatePrompt();
 </script>
 </body>

@@ -167,7 +167,5 @@ Este projeto está licenciado sob a MIT License — veja o arquivo [LICENSE](LIC
 ---
 
 ![HTML](https://img.shields.io/badge/HTML-5-orange.svg)
-![CSS](https://img.shields.io/badge/CSS-3-blue.svg)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Status](https://img.shields.io/badge/status-active-success.svg)

@@ -1,25 +1,27 @@
-# 🧠 NotebookLM Power Prompt
+# NotebookLM Power Prompt
 
 **High-performance prompt generator to maximize learning in NotebookLM**
 
 ---
 
-## 🎯 What is This?
+## What is This?
 
 This project answers a practical question: **"How do you extract the maximum value from any source in NotebookLM using a structured, personalized prompt?"**
 
+[**TEST NOW!**](https://pedrocvaranda.github.io/notebooklm-power-prompt/)
+
 **Key features:**
 
-* ⚙️ **4 configurable dimensions** — Objective, Output, Level, and Pedagogical Strategy
-* 🤖 **Automatic prompt generation** — optimized structure based on selected parameters
-* ✅ **Combined pedagogical strategies** — prior connections, knowledge gaps, analogies, and counter-arguments
-* 📋 **1-click copy** — prompt ready to paste directly into NotebookLM
-* 🔁 **Built-in retention check** — every output includes 3 questions of increasing difficulty
-* 🌐 **EN / PT-BR toggle** — full interface and generated prompt in both languages
+* **4 configurable dimensions** — Objective, Output, Level, and Pedagogical Strategy
+* **Automatic prompt generation** — optimized structure based on selected parameters
+* **Combined pedagogical strategies** — prior connections, knowledge gaps, analogies, and counter-arguments
+* **1-click copy** — prompt ready to paste directly into NotebookLM
+* **Built-in retention check** — every output includes 3 questions of increasing difficulty
+* **EN / PT-BR toggle** — full interface and generated prompt in both languages
 
 ---
 
-## 🚀 How to Use
+## How to Use
 
 ### Direct access
 
@@ -45,7 +47,7 @@ open index.html
 
 ---
 
-## 📐 Model
+## Model
 
 ### The 4 Configuration Dimensions
 
@@ -70,7 +72,7 @@ Retention check      →  3 escalating questions: factual → analytical → tra
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 notebooklm-power-prompt/
@@ -80,7 +82,7 @@ notebooklm-power-prompt/
 
 ---
 
-## 🧪 Usage Examples
+## Usage Examples
 
 ### Example 1: Studying a scientific paper
 
@@ -116,7 +118,7 @@ After receiving NotebookLM's response, use the follow-up:
 
 ---
 
-## ⚠️ Important Notes
+## Important Notes
 
 * **Results depend on source quality** — well-structured sources produce better responses
 * **Avoid generic questions** — NotebookLM has direct access to the content; be specific
@@ -125,15 +127,15 @@ After receiving NotebookLM's response, use the follow-up:
 
 ---
 
-## 👨‍🔬 About the Author
+## About the Author
 
 **Pedro Coutinho Varanda**
 
-* 🥇 **#1 Brazil** — National Astronomy Olympiad (OBA 2025, Perfect Score)
-* 🥈 **#2 Brazil** — OBA 2023
-* 🥉 **#3 Brazil** — OBA 2024
-* 🎯 **3× Selected** — International Olympiad on Astronomy and Astrophysics (IOAA)
-* 🥇 **4× Gold** — Canguru Mathematics Competition (2022–2025)
+* **#1 Brazil** — National Astronomy Olympiad (OBA 2025, Perfect Score)
+* **#2 Brazil** — OBA 2023
+* **#3 Brazil** — OBA 2024
+* **3× Selected** — International Olympiad on Astronomy and Astrophysics (IOAA)
+* **4× Gold** — Canguru Mathematics Competition (2022–2025)
 
 ML/AI enthusiast | Rio de Janeiro, Brazil 🇧🇷
 
@@ -141,7 +143,7 @@ ML/AI enthusiast | Rio de Janeiro, Brazil 🇧🇷
  
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Feel free to open a Pull Request.
 
@@ -153,13 +155,13 @@ Contributions are welcome! Feel free to open a Pull Request.
 
 ---
 
-## 📝 License
+## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 🔗 Related Projects
+## Related Projects
 
 * [Cash Allocation Model](https://github.com/pedrocvaranda/modelo_alocacao_caixa) — Capital allocation system with scenario simulation and ML optimization
 * [Varandian Optics Simulator](https://github.com/pedrocvaranda/varadian-optics-simulator) — Light propagation simulator in curved spaces

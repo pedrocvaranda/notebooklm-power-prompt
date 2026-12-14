@@ -129,15 +129,15 @@ After receiving NotebookLM's response, use the follow-up:
 
 ## About the Author
 
-**Pedro Coutinho Varanda**
+**Pedro Coutinho Varanda** — Incoming B.Sc. student in Applied Mathematics at **FGV EMAp** (2nd place admission, full scholarship, starting 2027), working at the intersection of quantitative finance, machine learning, and Monte Carlo simulation. Author of *Varandian Optics: A Non-Euclidean Formulation of Light Propagation*.
 
-* **#1 Brazil** — National Astronomy Olympiad (OBA 2025, Perfect Score)
-* **#2 Brazil** — OBA 2023
-* **#3 Brazil** — OBA 2024
-* **3× Selected** — International Olympiad on Astronomy and Astrophysics (IOAA)
-* **4× Gold** — Canguru Mathematics Competition (2022–2025)
+### Olympiad Highlights
+- **IYMC 2026:** Silver Medal — **#2 in Brazil** (Top 2% Global)
+- **IOAA:** 4× Selected for the Brazilian National Team Selection
+- **OBA 2025:** Gold Medal — **#1 in Brazil** (Perfect Score) *(also #2 in Brazil in 2023 and #3 in 2024)*
+- **Kangaroo Math (Canguru):** 4× Consecutive Gold Medals (2022–2025) + Silver Medal (2026)
 
-ML/AI enthusiast | Rio de Janeiro, Brazil 🇧🇷
+📍 Rio de Janeiro, Brazil
 
 [GitHub](https://github.com/pedrocvaranda) • [ORCID](https://orcid.org/0009-0004-5199-1745) • [Email](mailto:pedrocvaranda@gmail.com)
  
